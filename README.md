@@ -2,9 +2,9 @@
 
 **Which customers have the oldest unpaid balances?** Group outstanding INR invoices by age or customer. Choose an ageing date, narrow the list to overdue balances and export a follow-up sheet.
 
-[Download the project ZIP](https://github.com/Leoooo07/DueLens/archive/refs/heads/main.zip) · [Inspect the standalone app](./DueLens.html) · [Report a problem](https://github.com/Leoooo07/DueLens/issues/new)
+[**Download DueLens.html**](https://github.com/Leoooo07/DueLens/releases/download/v0.1.0/DueLens.html) · [Release notes](https://github.com/Leoooo07/DueLens/releases/tag/v0.1.0) · [Source ZIP](https://github.com/Leoooo07/DueLens/archive/refs/heads/main.zip) · [Give feedback](https://github.com/Leoooo07/DueLens/issues/new?template=feedback.yml)
 
-Extract the ZIP and open `DueLens.html` in a modern browser. The app runs locally without installation, a login or a server. It starts with fictional data. No files are uploaded.
+Open the downloaded HTML file in a desktop browser. It starts with fictional records and runs offline. The source ZIP includes the tests.
 
 ## Try the example
 
@@ -35,9 +35,11 @@ Use **Update current report** to explore how the same balances age on another da
 - Headline totals describe the full file. **Export view** includes every page of the filtered view. Import IDs as text in your spreadsheet to keep leading zeros.
 - Clear the report or close the tab when finished. Your local input and downloaded files remain on disk. Keep private files outside the repository.
 
-## Development
+## Contribute
 
-Run `node --test test.cjs` using Node.js 24 or newer. The tests use the embedded engine and a minimal DOM to exercise the page controls. See [contribution guidelines](./CONTRIBUTING.md).
+[First contribution · Show what the result count represents](https://github.com/Leoooo07/DueLens/issues/1) · [Contribution guide](./CONTRIBUTING.md)
+
+Run `node --test test.cjs` using Node.js 24 or newer. The tests use the embedded engine and a minimal DOM to exercise the page controls.
 
 An export of the six ageing buckets per customer would make follow-up reviews easier. A contribution should reconcile each customer total to the detailed rows, including invoices due today.
 
