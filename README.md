@@ -12,6 +12,8 @@ Open the downloaded HTML file in a desktop browser. It starts with fictional rec
 2. Select **All overdue** and switch the view to **Customers**. North Kite comes first with three overdue invoices totalling ₹48,100.
 3. Select **91+ days** to isolate the ₹11,700 balance. Choose **Export view** to save those results. Select the age band again to clear it.
 
+To see whether a late payment could leave you short, switch to **Invoices**, choose **Export view** and [import the CSV into BufferDays](https://github.com/Leoooo07/BufferDays#bring-receivables-from-duelens). Set a collection date for overdue invoices. [Explore all five finance tools](https://github.com/Leoooo07).
+
 ## Use your own data
 
 Use **Example CSV** to download a template. Save your input as UTF-8 CSV with a comma separator and one header row.
