@@ -1,8 +1,8 @@
 # DueLens
 
-**Which customers have the oldest unpaid balances?** Group outstanding INR invoices by age or customer. Choose an ageing date, narrow the list to overdue balances and export a follow-up sheet.
+**Which customers have the oldest unpaid balances?** Export an accounts receivable ageing report with one row per customer. See what is current and how much is 1–15, 16–30, 31–60, 61–90 or 91+ days overdue.
 
-[**Download DueLens.html**](https://github.com/Leoooo07/DueLens/releases/download/v0.1.0/DueLens.html) · [Release notes](https://github.com/Leoooo07/DueLens/releases/tag/v0.1.0) · [Source ZIP](https://github.com/Leoooo07/DueLens/archive/refs/heads/main.zip) · [Give feedback](https://github.com/Leoooo07/DueLens/issues/new?template=feedback.yml)
+[**Download DueLens.html**](https://github.com/Leoooo07/DueLens/releases/latest/download/DueLens.html) · [Release notes](https://github.com/Leoooo07/DueLens/releases/latest) · [Source ZIP](https://github.com/Leoooo07/DueLens/archive/refs/heads/main.zip) · [Give feedback](https://github.com/Leoooo07/DueLens/issues/new?template=feedback.yml)
 
 Open the downloaded HTML file in a desktop browser. It starts with fictional records and runs offline. The source ZIP includes the tests.
 
@@ -10,7 +10,13 @@ Open the downloaded HTML file in a desktop browser. It starts with fictional rec
 
 1. The example opens with eight invoices as of **30 June 2026**. Open balances total **₹82,420.40**, including **₹69,500.40** overdue.
 2. Select **All overdue** and switch the view to **Customers**. North Kite comes first with three overdue invoices totalling ₹48,100.
-3. Select **91+ days** to isolate the ₹11,700 balance. Choose **Export view** to save those results. Select the age band again to clear it.
+3. Choose **Export view with age bands**. In the CSV, find North Kite and check how the three amounts add up.
+
+| Current | 1–15 days | 16–30 days | 31–60 days | 61–90 days | 91+ days | Open |
+| ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| ₹0 | ₹0 | ₹24,200 | ₹5,600 | ₹18,300 | ₹0 | **₹48,100** |
+
+The customer CSV keeps its original six columns and adds six INR amounts in age order. The amounts sum to `open_inr`. All except `current_inr` sum to `overdue_inr`. Search and age filters apply before grouping across all pages. Select **All ages** and clear the search to include every balance.
 
 To see whether a late payment could leave you short, switch to **Invoices**, choose **Export view** and [import the CSV into BufferDays](https://github.com/Leoooo07/BufferDays#bring-receivables-from-duelens). Set a collection date for overdue invoices. [Explore all five finance tools](https://github.com/Leoooo07).
 
@@ -42,7 +48,5 @@ Use **Update current report** to explore how the same balances age on another da
 [First contribution · Show what the result count represents](https://github.com/Leoooo07/DueLens/issues/1) · [Contribution guide](./CONTRIBUTING.md)
 
 Run `node --test test.cjs` using Node.js 24 or newer. The tests use the embedded engine and a minimal DOM to exercise the page controls.
-
-An export of the six ageing buckets per customer would make follow-up reviews easier. A contribution should reconcile each customer total to the detailed rows, including invoices due today.
 
 Built with AI assistance. CSV and INR helpers are adapted from [PaisePair](https://github.com/Leoooo07/PaisePair). [MIT license](./LICENSE)

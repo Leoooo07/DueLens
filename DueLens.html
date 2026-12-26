@@ -192,9 +192,12 @@ const report = (() => {
     const accounts = new Map();
     for (const row of rows) {
       const key = normal(row.customer);
-      if (!accounts.has(key)) accounts.set(key,{customer:row.customer,open:0,overdue:0,oldest:0,count:0});
+      if (!accounts.has(key)) accounts.set(key,{
+        customer:row.customer, open:0, overdue:0, oldest:0, count:0, totals:buckets.map(()=>0)
+      });
       const g = accounts.get(key);
       g.open += row.open;
+      g.totals[row.band] += row.open;
       if (row.late) g.overdue += row.open;
       g.oldest = Math.max(g.oldest,row.late);
       g.count++;
@@ -210,8 +213,10 @@ const report = (() => {
 
   function exportRows(rows, asOf, grouped) {
     const lines = grouped
-      ? [['as_of','customer','invoices','open_inr','overdue_inr','oldest_days_overdue'],
-        ...group(rows).map(r=>[asOf,r.customer,r.count,r.open/100,r.overdue/100,r.oldest])]
+      ? [['as_of','customer','invoices','open_inr','overdue_inr','oldest_days_overdue',
+          'current_inr','days_1_15_inr','days_16_30_inr','days_31_60_inr','days_61_90_inr','days_91_plus_inr'],
+        ...group(rows).map(r=>[asOf,r.customer,r.count,r.open/100,r.overdue/100,r.oldest,
+          ...r.totals.map(paise=>paise/100)])]
       : [['as_of','id','customer','due','open_inr','days_overdue','bucket'],
         ...rows.map(r=>[asOf,r.id,r.customer,r.due,r.open/100,r.late,buckets[r.band]])];
     return encodeCSV(lines);
@@ -369,7 +374,9 @@ function renderSummary(all) {
 function prepare(visible) {
   [...byId('bands').children].forEach((b,i)=>b.setAttribute('aria-pressed',String(String(i)===byId('filter').value)));
   note('scope',money(report.summary(visible).open)+' in view');
-  if(byId('view').value==='group') return {
+  const grouped = byId('view').value==='group';
+  note('export',grouped ? 'Export view with age bands ↓' : 'Export view ↓');
+  if(grouped) return {
     records:report.group(visible),
     labels:['Customer','Invoices','Oldest overdue','Open','Overdue'],
     cells:r=>[r.customer,r.count,r.oldest+' days',[money(r.open),'num'],[money(r.overdue),'num'+(r.overdue?' warn':'')]]

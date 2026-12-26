@@ -2,7 +2,7 @@
 
 ## Make a first contribution
 
-**Try the sample.** [Download DueLens.html](https://github.com/Leoooo07/DueLens/releases/download/v0.1.0/DueLens.html) and check North Kite’s three overdue invoices and the ₹48,100 customer total. [Share feedback](https://github.com/Leoooo07/DueLens/issues/new?template=feedback.yml) if a step is confusing or the figures differ. You can help without writing code.
+**Try the sample.** [Download DueLens.html](https://github.com/Leoooo07/DueLens/releases/latest/download/DueLens.html) and check North Kite’s three overdue invoices and the ₹48,100 customer total. [Share feedback](https://github.com/Leoooo07/DueLens/issues/new?template=feedback.yml) if a step is confusing or the figures differ. You can help without writing code.
 
 **Try a code change.** [Show what the result count represents](https://github.com/Leoooo07/DueLens/issues/1) is a small example with steps to reproduce and checks to run. Check its status and any linked pull requests first. If it is taken, [browse open starter issues](https://github.com/Leoooo07/DueLens/issues?q=is%3Aissue+is%3Aopen+label%3A%22good+first+issue%22) or propose a small improvement to the instructions.
 

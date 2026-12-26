@@ -72,6 +72,72 @@ test('age and search filters are applied before grouping',()=>{
   assert.match(out,/North Kite.*,3,48100,48100,88/);
   assert.ok(!out.includes('Lotus'));
 });
+test('customer export appends the six INR bands and keeps the original columns in place',()=>{
+  const rows = analyse(sample,date);
+  const csv = exportRows(rows,date,true);
+  const [columns,north] = csv.slice(1).split('\r\n');
+  assert.equal(columns, '"as_of","customer","invoices","open_inr","overdue_inr","oldest_days_overdue",'+
+    '"current_inr","days_1_15_inr","days_16_30_inr","days_31_60_inr","days_61_90_inr","days_91_plus_inr"');
+  assert.equal(north,'"2026-06-30","North Kite",3,48100,48100,88,0,0,24200,5600,18300,0');
+  assert.ok(csv.includes('"Lotus Works",2,6950,2450,4,4500,2450,0,0,0,0'));
+});
+test('age bands reconcile to each customer and the report in integer paise',()=>{
+  const rows = analyse(header + [
+    'A,"Coast, Inc",30/06/2026,0.01', 'B,"COAST,   INC",01/07/2026,0.02',
+    'C,"Coast, Inc",29/06/2026,0.07', 'D,"Coast, Inc",28/06/2026,0.03',
+    'E,River,14/06/2026,1.50', 'F,River,30/05/2026,1.25',
+    'G,River,30/04/2026,2.01', 'H,River,31/03/2026,0.06'
+  ].join('\n'),date);
+  const groups = lib.group(rows);
+  assert.equal(groups.length,2);
+  for (const g of groups) {
+    assert.equal(g.totals.reduce((a,b)=>a+b,0),g.open);
+    assert.equal(g.open-g.totals[0],g.overdue);
+  }
+  const totals = summary(rows).totals;
+  totals.forEach((n,i)=>assert.equal(groups.reduce((a,g)=>a+g.totals[i],0),n));
+  assert.ok(exportRows(rows,date,true).includes('"Coast, Inc",4,0.13,0.1,2,0.03,0.1,0,0,0,0'));
+});
+test('filtered customer export excludes hidden invoices from totals and bands',async()=>{
+  const {ids,downloads}=page();
+  ids.view.value='group'; ids.view.onchange();
+  ids.search.value='north'; ids.search.oninput();
+  ids.bands.children[4].click();
+  ids.export.click();
+  const lines=(await downloads[0].href.text()).trim().split('\r\n');
+  assert.equal(lines.length,2);
+  assert.equal(lines[1],'"2026-06-30","North Kite",1,18300,18300,88,0,0,0,0,18300,0');
+});
+test('invoice export preserves the exact fields used by BufferDays',()=>{
+  const rows = select(analyse(sample,date),'0','IN-221');
+  assert.equal(exportRows(rows,date,false),
+    '\uFEFF"as_of","id","customer","due","open_inr","days_overdue","bucket"\r\n'+
+    '"2026-06-30","IN-221","Lotus Works","2026-06-30",4500,0,"Current"\r\n');
+});
+test('customer CSV includes every page and uses the applied report date', async()=>{
+  const {ids,downloads}=page();
+  const data = header + Array.from({length:51},(_,i)=>
+    'I'+i+',"Shop, '+i+'",2026-06-30,0.01').join('\n');
+  ids.file.files=[new Blob([data])]; ids.file.onchange();
+  ids.date.value=date;
+  await ids.load.onclick();
+  ids.view.value='group'; ids.view.onchange();
+  assert.match(ids.export.textContent,/age bands/);
+  ids.next.click();
+  assert.equal(ids.body.children.length,11);
+  ids.date.value='2026-07-01';
+  ids.export.click();
+  const lines=(await downloads[0].href.text()).trim().split('\r\n').slice(1);
+  assert.equal(new Set(lines).size,51);
+  assert.equal(lines.length,51);
+  assert.ok(lines.every(line=>line.startsWith('"2026-06-30","Shop, ') &&
+    line.endsWith('",1,0.01,0,0,0.01,0,0,0,0,0')));
+  ids.apply.click();
+  ids.export.click();
+  assert.ok((await downloads[1].href.text()).includes('"2026-07-01","Shop, 0",1,0.01,0.01,1,0,0.01,0,0,0,0'));
+  ids.view.value='invoices'; ids.view.onchange();
+  assert.doesNotMatch(ids.export.textContent,/age bands/);
+});
 test('spreadsheet formula prefixes stay text in both exports',()=>{
   const rows=analyse(header+'=X,@Store,2026-06-01,0.01',date);
   assert.ok(exportRows(rows,date,false).includes("'=X"));
