@@ -191,3 +191,17 @@ test('an empty search disables export and reset clears the query',()=>{
   assert.equal(ids.search.value,'');
   assert.equal(ids.export.disabled,false);
 });
+
+test('status names customers and underlying invoices as filters change',()=>{
+  const {ids}=page();
+  ids.filter.value='late'; ids.filter.onchange();
+  ids.view.value='group'; ids.view.onchange();
+  ids.search.value='North Kite'; ids.search.oninput();
+  assert.equal(ids.count.textContent,'1–1 of 1 customer from 3 invoices');
+  ids.view.value='invoices'; ids.view.onchange();
+  assert.equal(ids.count.textContent,'1–3 of 3 invoices');
+  ids.search.value=''; ids.search.oninput();
+  assert.match(ids.count.textContent,/of [0-9]+ invoices$/);
+  ids.search.value='NOT A CUSTOMER'; ids.search.oninput();
+  assert.equal(ids.count.textContent,'No results. Change your filters.');
+});

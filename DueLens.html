@@ -271,7 +271,11 @@ function draw() {
   const start = page * pageSize;
   const stop = Math.min(result.records.length,start + pageSize);
   result.records.slice(start,stop).forEach(r => line(result.cells(r)));
-  note('count',stop ? (start+1)+'–'+stop+' of '+result.records.length : 'No results. Change your filters.');
+  const invoices = selected.length + (selected.length === 1 ? ' invoice' : ' invoices');
+  const units = byId('view').value === 'group'
+    ? result.records.length + (result.records.length === 1 ? ' customer' : ' customers') + ' from ' + invoices
+    : invoices;
+  note('count',stop ? (start+1)+'–'+stop+' of '+units : 'No results. Change your filters.');
   byId('prev').disabled = page===0;
   byId('next').disabled = stop >= result.records.length;
   byId('export').disabled = !selected.length;
