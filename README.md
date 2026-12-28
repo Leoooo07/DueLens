@@ -1,5 +1,11 @@
 # DueLens
 
+[**Try the live example**](https://leoooo07.github.io/DueLens/DueLens.html) · [Test results](https://github.com/Leoooo07/DueLens/actions/workflows/check.yml)
+
+Filter overdue customers for North Kite. One customer has three invoices worth ₹48,100.
+
+![Sample view of DueLens](./preview.jpg)
+
 **Which customers have the oldest unpaid balances?** Export an accounts receivable ageing report with one row per customer. See what is current and how much is 1–15, 16–30, 31–60, 61–90 or 91+ days overdue.
 
 [**Download DueLens.html**](https://github.com/Leoooo07/DueLens/releases/latest/download/DueLens.html) · [Release notes](https://github.com/Leoooo07/DueLens/releases/latest) · [Source ZIP](https://github.com/Leoooo07/DueLens/archive/refs/heads/main.zip) · [Give feedback](https://github.com/Leoooo07/DueLens/issues/new?template=feedback.yml)
@@ -45,7 +51,7 @@ Use **Update current report** to explore how the same balances age on another da
 
 ## Contribute
 
-[First contribution · Show what the result count represents](https://github.com/Leoooo07/DueLens/issues/1) · [Contribution guide](./CONTRIBUTING.md)
+[Resolved example · Accessible result counts](https://github.com/Leoooo07/DueLens/issues/1) · [Contribution guide](./CONTRIBUTING.md)
 
 Run `node --test test.cjs` using Node.js 24 or newer. The tests use the embedded engine and a minimal DOM to exercise the page controls.
 
