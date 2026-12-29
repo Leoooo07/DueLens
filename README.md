@@ -24,7 +24,7 @@ Open the downloaded HTML file in a desktop browser. It starts with fictional rec
 
 The customer CSV keeps its original six columns and adds six INR amounts in age order. The amounts sum to `open_inr`. All except `current_inr` sum to `overdue_inr`. Search and age filters apply before grouping across all pages. Select **All ages** and clear the search to include every balance.
 
-To see whether a late payment could leave you short, switch to **Invoices**, choose **Export view** and [import the CSV into BufferDays](https://github.com/Leoooo07/BufferDays#bring-receivables-from-duelens). Set a collection date for overdue invoices. [Explore all five finance tools](https://github.com/Leoooo07).
+To see whether a late payment could leave you short, switch to **Invoices**, choose **Export view** and [import the CSV into BufferDays](https://github.com/Leoooo07/BufferDays#bring-receivables-from-duelens). Set a collection date for overdue invoices. [Explore all six tools](https://leoooo07.github.io/Leoooo07/) · [GitHub profile](https://github.com/Leoooo07).
 
 ## Use your own data
 
