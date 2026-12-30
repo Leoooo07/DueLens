@@ -205,3 +205,63 @@ test('status names customers and underlying invoices as filters change',()=>{
   ids.search.value='NOT A CUSTOMER'; ids.search.oninput();
   assert.equal(ids.count.textContent,'No results. Change your filters.');
 });
+
+test('a replacement CSV blocks stale exports and date changes even after a failed load',async()=>{
+  const {ids,downloads}=page();
+  ids.file.files=[new Blob([header+'A,Old Shop,2026-06-01,32.25'])];
+  ids.file.onchange(); ids.date.value=date; await ids.load.onclick();
+  ids.file.files=[new Blob(['bad,header\n1,2'])]; ids.file.onchange();
+  const lockedAtSelection=ids.export.disabled && ids.apply.disabled;
+  ids.date.value='2026-07-01';
+  await ids.load.onclick();
+  ids.filter.value='late'; ids.filter.onchange();
+  ids.search.value='Shop'; ids.search.oninput();
+  ids.view.value='group'; ids.view.onchange();
+  ids.export.click(); ids.apply.click();
+  assert.equal(downloads.length,0);
+  assert.ok(lockedAtSelection && ids.export.disabled && ids.apply.disabled);
+  assert.match(ids.caption.textContent,/2026-06-30/);
+  assert.ok(ids.error.textContent);
+  assert.match(ids.pending.textContent,/Keep current report/);
+  ids.cancelFile.click();
+  assert.equal(ids.date.value,date);
+  assert.equal(ids.error.textContent,'');
+  assert.equal(ids.search.value,'Shop');
+  assert.equal(ids.filter.value,'late');
+  assert.ok(!ids.apply.disabled && !ids.export.disabled && ids.cancelFile.hidden);
+  ids.export.click();
+  assert.match(await downloads[0].href.text(),/"2026-06-30","Old Shop",1,32.25/);
+});
+
+test('a corrected CSV unlocks only the replacement invoices',async()=>{
+  const {ids,downloads}=page();
+  ids.file.files=[{size:5000001}]; ids.file.onchange();
+  await ids.load.onclick();
+  assert.ok(ids.export.disabled && ids.apply.disabled);
+  ids.file.files=[new Blob([header+'B,New Shop,2026-06-01,11.05'])];
+  ids.file.onchange(); ids.date.value=date; await ids.load.onclick();
+  assert.ok(!ids.export.disabled && !ids.apply.disabled && ids.cancelFile.hidden);
+  ids.export.click();
+  const csv=await downloads[0].href.text();
+  assert.equal(csv.trim().split('\r\n').length,2);
+  assert.match(csv,/"B","New Shop","2026-06-01",11.05/);
+});
+
+test('keeping a report during an in-flight read ignores late data and respects empty filters',async()=>{
+  const {ids,downloads}=page();
+  let finish;
+  ids.file.files=[{size:40,arrayBuffer:()=>new Promise(resolve=>{finish=resolve;})}];
+  ids.file.onchange();
+  const pending=ids.load.onclick();
+  ids.search.value='no such shop'; ids.search.oninput();
+  ids.cancelFile.click();
+  finish(await new Blob([header+'C,Late Shop,2026-06-01,2']).arrayBuffer());
+  await pending;
+  assert.ok(ids.export.disabled && !ids.load.disabled && !ids.apply.disabled);
+  assert.equal(ids.date.value,date);
+  ids.export.click(); assert.equal(downloads.length,0);
+  ids.search.value=''; ids.search.oninput();
+  assert.equal(ids.mode.textContent,'Example data');
+  assert.equal(ids.body.children.length,8);
+  assert.equal(ids.export.disabled,false);
+});

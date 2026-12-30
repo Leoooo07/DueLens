@@ -38,6 +38,8 @@ IN-216,North Kite,12/06/2026,"24,200.00"
 
 Choose the source file, select the **As of** date for your snapshot, then click **Load CSV**. For partially paid invoices, use the remaining amount. Each invoice ID must be unique. Use distinct customer names for unrelated accounts. For grouping, names are compared without case or extra whitespace.
 
+Selecting a new CSV pauses exports and date updates while the previous report stays visible. If loading fails, choose a corrected file and click **Load CSV**, or select **Keep current report** to discard the selection and restore the applied date. Your current filters stay in place when you keep the report.
+
 Age is the number of calendar days after the due date. A balance due today is current. The remaining groups cover days 1–15, 16–30, 31–60, 61–90 and 91 onward. The over-60 total is part of overdue balances.
 
 Use **Update current report** to explore how the same balances age on another date. The tool cannot reconstruct payments or historical positions from a single snapshot. Reload the matching open-items file for a historical report.
