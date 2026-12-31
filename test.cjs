@@ -265,3 +265,22 @@ test('keeping a report during an in-flight read ignores late data and respects e
   assert.equal(ids.body.children.length,8);
   assert.equal(ids.export.disabled,false);
 });
+
+test('planner combines accounts, ignores current invoices and sizes a partial request',()=>{
+  const rows=analyse(sample,date);
+  const p=lib.runway(rows,'50,000');
+  assert.equal(p.main.calls.length,2);
+  assert.equal(p.main.calls[0].ask,4810000);
+  assert.equal(p.main.calls[1].ask,190000);
+  assert.equal(p.backup.gap,2859960);
+  assert.equal(lib.runway(rows,'69500.41').main.gap,1);
+  assert.equal(lib.runway(rows,'0'),null);
+  assert.equal(lib.runway(rows,'9.999'),null);
+  assert.equal(lib.runway(rows.filter(r=>!r.late),'1').main.gap,100);
+});
+test('collection planner updates when target changes',()=>{
+  const {ids}=page();
+  ids.target.value='48100';ids.target.oninput();
+  assert.match(ids.primary.children[1].textContent,/1 customer$/);
+  assert.match(ids.fallback.children[0].textContent,/North Kite/);
+});

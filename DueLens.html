@@ -34,6 +34,11 @@ th{font-size:12px;color:var(--muted);background:#f6f8fa;white-space:nowrap}td:fi
 details{margin-top:12px}summary{font-weight:600;color:var(--accent);cursor:pointer;font-size:13px}details p{margin-top:8px;max-width:850px}code{overflow-wrap:anywhere}
 @media(max-width:780px){#bands{grid-template-columns:1fr}#summary{gap:8px}.block,.card{padding:13px}.scroll{margin-inline:-13px}}
 @media(max-width:550px){#summary{grid-template-columns:repeat(2,minmax(0,1fr))}.card:first-child{grid-column:1/-1}.card:first-child strong{font-size:24px}main{padding-top:16px}button,input,select{font-size:13px}.band{padding-inline:4px;grid-template-columns:76px 1fr minmax(95px,auto)}#search{width:100%}.actions.load label:first-child{width:100%}header span{font-size:11px}}
+.rescue{margin:16px 0;padding:16px;background:var(--pale);border-radius:14px}
+.rescue summary{font-weight:700;cursor:pointer}.rescue input{max-width:100%}
+.routes{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:12px;margin-top:14px}
+.routes>div{background:white;border-radius:10px;padding:14px;overflow-wrap:anywhere;max-height:250px;overflow:auto}
+.routes>div:empty{display:none}.routes strong{color:var(--accent)}.routes p{margin:6px 0}
 </style>
 </head>
 <body>
@@ -58,6 +63,12 @@ details{margin-top:12px}summary{font-weight:600;color:var(--accent);cursor:point
 <select id="filter" aria-label="Show results"><option value="all">All ages</option><option value="late">All overdue</option><option value="0">Current</option><option value="1">1–15 days</option><option value="2">16–30 days</option><option value="3">31–60 days</option><option value="4">61–90 days</option><option value="5">91+ days</option></select>
 <input type="search" id="search" aria-label="Find records" placeholder="Customer or invoice ID"></div>
 <div class="actions"><span id="scope"></span><button id="export">Export view ↓</button></div></div>
+<details class="rescue" open>
+<summary>Collection planner · Who needs to pay?</summary>
+<p>Uses only overdue invoices in the current filter. Assumes each customer can pay up to their overdue balance. The last request can be partial.</p>
+<label for="target">Cash needed (INR)</label> <input id="target" inputmode="decimal" value="50000">
+<div class="routes" aria-live="polite"><div id="primary"></div><div id="fallback"></div></div>
+</details>
 <div class="scroll" tabindex="0" role="region" aria-label="Report rows"><table><thead><tr id="head"></tr></thead><tbody id="body"></tbody></table></div>
 <div class="row"><span id="count" role="status"></span><div class="actions"><button id="prev">Previous</button><button id="next">Next</button></div></div>
 </section>
@@ -222,7 +233,26 @@ const report = (() => {
         ...rows.map(r=>[asOf,r.id,r.customer,r.due,r.open/100,r.late,buckets[r.band]])];
     return encodeCSV(lines);
   }
-  return {analyse, summary, group, select, exportRows, buckets, sample};
+  // Largest overdue balances first minimise the number of customer contacts.
+  function runway(rows, input) {
+    const target = paise(input.trim());
+    if (!target) return null;
+    const ranked = group(rows.filter(r=>r.late && r.open>0));
+    function plan(accounts) {
+      let gap=target;
+      const calls=[];
+      for (const a of accounts) {
+        if (!gap) break;
+        const ask=Math.min(a.overdue,gap);
+        calls.push({customer:a.customer,ask});
+        gap-=ask;
+      }
+      return {calls,gap};
+    }
+    return {main:plan(ranked),backup:plan(ranked.slice(1)),largest:ranked[0]?.customer};
+  }
+
+  return {runway, analyse, summary, group, select, exportRows, buckets, sample};
 })();
 </script>
 <script>
@@ -401,7 +431,24 @@ function renderSummary(all) {
     chart.append(button);
   });
 }
+function showRoutes(visible) {
+  const plan=report.runway(visible,byId('target').value);
+  const main=byId('primary'),backup=byId('fallback');
+  main.replaceChildren(); backup.replaceChildren();
+  if (!plan || !plan.largest) {
+    main.append(el('p','',plan?'No overdue invoices in this view.':'Enter a positive INR target up to ₹1 billion, with at most two decimals.'));
+    return;
+  }
+  function render(node,title,{calls,gap}) {
+    node.append(el('strong','',title),el('p','',gap?'Still short by '+money(gap):'Target covered · '+calls.length+' customer'+(calls.length===1?'':'s')));
+    for(const c of calls) node.append(el('div','',c.customer+' · '+money(c.ask)));
+  }
+  render(main,'Fewest customers',plan.main);
+  render(backup,'If '+plan.largest+' pays late',plan.backup);
+}
+byId('target').oninput=()=>showRoutes(selected);
 function prepare(visible) {
+  showRoutes(visible);
   [...byId('bands').children].forEach((b,i)=>b.setAttribute('aria-pressed',String(String(i)===byId('filter').value)));
   note('scope',money(report.summary(visible).open)+' in view');
   const grouped = byId('view').value==='group';
