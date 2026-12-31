@@ -1,6 +1,6 @@
 # DueLens
 
-[**Try the live example**](https://leoooo07.github.io/DueLens/DueLens.html) · [Test results](https://github.com/Leoooo07/DueLens/actions/workflows/check.yml)
+[**Try the live example**](https://hemantlabs.github.io/DueLens/DueLens.html) · [Test results](https://github.com/hemantlabs/DueLens/actions/workflows/check.yml)
 
 Filter overdue customers for North Kite. One customer has three invoices worth ₹48,100.
 
@@ -8,13 +8,13 @@ Filter overdue customers for North Kite. One customer has three invoices worth �
 
 **Which customers have the oldest unpaid balances?** Export an accounts receivable ageing report with one row per customer. See what is current and how much is 1–15, 16–30, 31–60, 61–90 or 91+ days overdue.
 
-[**Download DueLens.html**](https://github.com/Leoooo07/DueLens/releases/latest/download/DueLens.html) · [Release notes](https://github.com/Leoooo07/DueLens/releases/latest) · [Source ZIP](https://github.com/Leoooo07/DueLens/archive/refs/heads/main.zip) · [Give feedback](https://github.com/Leoooo07/DueLens/issues/new?template=feedback.yml)
+[**Download DueLens.html**](https://github.com/hemantlabs/DueLens/releases/latest/download/DueLens.html) · [Release notes](https://github.com/hemantlabs/DueLens/releases/latest) · [Source ZIP](https://github.com/hemantlabs/DueLens/archive/refs/heads/main.zip) · [Give feedback](https://github.com/hemantlabs/DueLens/issues/new?template=feedback.yml)
 
 Open the downloaded HTML file in a desktop browser. It starts with fictional records and runs offline. The source ZIP includes the tests.
 
 ## Stress-test a collection target
 
-Open the [live planner](https://leoooo07.github.io/DueLens/DueLens.html#target) with the ₹50,000 target. North Kite can cover ₹48,100 and Sandstone the final ₹1,900. If North Kite slips, even collecting every other overdue invoice leaves ₹28,599.60 uncovered.
+Open the [live planner](https://hemantlabs.github.io/DueLens/DueLens.html#target) with the ₹50,000 target. North Kite can cover ₹48,100 and Sandstone the final ₹1,900. If North Kite slips, even collecting every other overdue invoice leaves ₹28,599.60 uncovered.
 
 The planner groups filtered overdue invoices by customer and takes the largest balances first. This minimises contacts when every rupee is collectible and partial payments are allowed. The alternative removes the largest customer entirely. These are collection requests, not predicted receipts. Use the live page or main branch for this feature.
 
@@ -30,7 +30,7 @@ The planner groups filtered overdue invoices by customer and takes the largest b
 
 The customer CSV keeps its original six columns and adds six INR amounts in age order. The amounts sum to `open_inr`. All except `current_inr` sum to `overdue_inr`. Search and age filters apply before grouping across all pages. Select **All ages** and clear the search to include every balance.
 
-To see whether a late payment could leave you short, switch to **Invoices**, choose **Export view** and [import the CSV into BufferDays](https://github.com/Leoooo07/BufferDays#bring-receivables-from-duelens). Set a collection date for overdue invoices. [Explore all six tools](https://leoooo07.github.io/Leoooo07/) · [GitHub profile](https://github.com/Leoooo07).
+To see whether a late payment could leave you short, switch to **Invoices**, choose **Export view** and [import the CSV into BufferDays](https://github.com/hemantlabs/BufferDays#bring-receivables-from-duelens). Set a collection date for overdue invoices. [Explore all six tools](https://hemantlabs.github.io/hemantlabs/) · [GitHub profile](https://github.com/hemantlabs).
 
 ## Use your own data
 
@@ -59,8 +59,8 @@ Use **Update current report** to explore how the same balances age on another da
 
 ## Contribute
 
-[Resolved example · Accessible result counts](https://github.com/Leoooo07/DueLens/issues/1) · [Contribution guide](./CONTRIBUTING.md)
+[Resolved example · Accessible result counts](https://github.com/hemantlabs/DueLens/issues/1) · [Contribution guide](./CONTRIBUTING.md)
 
 Run `node --test test.cjs` using Node.js 24 or newer. The tests use the embedded engine and a minimal DOM to exercise the page controls.
 
-Built with AI assistance. CSV and INR helpers are adapted from [PaisePair](https://github.com/Leoooo07/PaisePair). [MIT license](./LICENSE)
+Built with AI assistance. CSV and INR helpers are adapted from [PaisePair](https://github.com/hemantlabs/PaisePair). [MIT license](./LICENSE)

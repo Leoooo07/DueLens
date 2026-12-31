@@ -2,13 +2,13 @@
 
 ## Make a first contribution
 
-**Try the sample.** [Download DueLens.html](https://github.com/Leoooo07/DueLens/releases/latest/download/DueLens.html) and check North Kite’s three overdue invoices and the ₹48,100 customer total. [Share feedback](https://github.com/Leoooo07/DueLens/issues/new?template=feedback.yml) if a step is confusing or the figures differ. You can help without writing code.
+**Try the sample.** [Download DueLens.html](https://github.com/hemantlabs/DueLens/releases/latest/download/DueLens.html) and check North Kite’s three overdue invoices and the ₹48,100 customer total. [Share feedback](https://github.com/hemantlabs/DueLens/issues/new?template=feedback.yml) if a step is confusing or the figures differ. You can help without writing code.
 
-**Worked example.** [Show what the result count represents](https://github.com/Leoooo07/DueLens/issues/1) is resolved. Read its reproduction steps alongside the regression tests in `test.cjs`. Check [open issues](https://github.com/Leoooo07/DueLens/issues) and [pull requests](https://github.com/Leoooo07/DueLens/pulls) for current work before starting.
+**Worked example.** [Show what the result count represents](https://github.com/hemantlabs/DueLens/issues/1) is resolved. Read its reproduction steps alongside the regression tests in `test.cjs`. Check [open issues](https://github.com/hemantlabs/DueLens/issues) and [pull requests](https://github.com/hemantlabs/DueLens/pulls) for current work before starting.
 
 1. Fork the repository and create a branch from `main` in your fork.
 2. Open `DueLens.html` locally to reproduce the behaviour. For code changes, add a focused case to `test.cjs` and run `node --test test.cjs` with Node.js 24 or newer.
-3. Open a pull request against `Leoooo07/DueLens` on `main`. Link the issue and show how to check the result with fictional data. Documentation corrections can include a manual check instead.
+3. Open a pull request against `hemantlabs/DueLens` on `main`. Link the issue and show how to check the result with fictional data. Documentation corrections can include a manual check instead.
 
 ## Report a problem
 
