@@ -16,7 +16,7 @@ Open the downloaded HTML file in a desktop browser. It starts with fictional rec
 
 Open the [live planner](https://hemantlabs.github.io/DueLens/DueLens.html#target) with the ₹50,000 target. North Kite can cover ₹48,100 and Sandstone the final ₹1,900. If North Kite slips, even collecting every other overdue invoice leaves ₹28,599.60 uncovered.
 
-The planner groups filtered overdue invoices by customer and takes the largest balances first. This minimises contacts when every rupee is collectible and partial payments are allowed. The alternative removes the largest customer entirely. These are collection requests, not predicted receipts. Use the live page or main branch for this feature.
+The planner groups filtered overdue invoices by customer and takes the largest balances first. This minimises contacts when every rupee is collectible and partial payments are allowed. The alternative removes the largest customer entirely. These are collection requests, not predicted receipts.
 
 ## Try the example
 
